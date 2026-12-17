@@ -1,12 +1,13 @@
 import { type CSSProperties } from "react";
 import { m } from "framer-motion";
-import { Boxes, Cloud, Code2, Database, Smartphone, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { Boxes, Cloud, Code2, Database, Smartphone, Sparkles, Workflow, Wrench, type LucideIcon } from "lucide-react";
 import { TechIcon } from "../components/TechIcon";
 import { stackGroups, stackIntro } from "../data/skills";
 
 const GROUP_ICONS: Record<string, LucideIcon> = {
   "Cloud & DevOps": Cloud,
   "AI & Data": Sparkles,
+  "Big Data & Data Engineering": Workflow,
   Frontend: Code2,
   "Backend & Databases": Database,
   "Mobile & Desktop": Smartphone,
@@ -14,6 +15,7 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 };
 
 const GROUP_SPAN: Record<string, string> = {
+  "Big Data & Data Engineering": "md:col-span-2 lg:col-span-3",
   "Cloud & DevOps": "lg:col-span-2",
   "Backend & Databases": "lg:col-span-2",
   Tools: "lg:col-span-2",

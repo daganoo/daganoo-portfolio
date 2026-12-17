@@ -22,7 +22,13 @@ export const stackGroups: StackGroup[] = [
     category: "AI & Data",
     blurb: "LLMs, retrieval, agents and analytics",
     accent: "158 72% 48%",
-    items: ["Bedrock", "OpenAI", "RAG", "AI Agents", "MCP", "n8n", "Python", "PySpark", "Spark MLlib", "Pandas", "NumPy", "Scikit-learn", "NLP", "Machine Learning", "Data Visualization"],
+    items: ["Bedrock", "OpenAI", "RAG", "AI Agents", "MCP", "n8n", "Python", "Pandas", "NumPy", "Scikit-learn", "NLP", "Machine Learning", "Data Visualization"],
+  },
+  {
+    category: "Big Data & Data Engineering",
+    blurb: "Streaming pipelines, lakehouses and distributed ML",
+    accent: "18 79% 50%",
+    items: ["Apache Spark", "PySpark", "Spark SQL", "Spark Streaming", "Spark MLlib", "Apache Kafka", "Apache Airflow", "Apache Hudi", "MinIO", "Streamlit", "Docker Compose"],
   },
   {
     category: "Frontend",

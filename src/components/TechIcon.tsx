@@ -1,9 +1,11 @@
-import { BarChart3, Bot, Brain, GitBranch, Lock, MessageSquareText, Network, Sparkles, TreePine, Webhook, Workflow, type LucideIcon } from "lucide-react";
+import { BarChart3, Bot, Brain, GitBranch, Layers, Lock, MessageSquareText, Network, Sparkles, TreePine, Webhook, Workflow, type LucideIcon } from "lucide-react";
 import type { IconBaseProps, IconType } from "react-icons";
 import { FaAws, FaJava } from "react-icons/fa6";
 import { RiOpenaiFill } from "react-icons/ri";
 import { TbLambda } from "react-icons/tb";
 import {
+  SiApacheairflow,
+  SiApachekafka,
   SiApachespark,
   SiArduino,
   SiBootstrap,
@@ -29,6 +31,7 @@ import {
   SiLaravel,
   SiLinux,
   SiMeta,
+  SiMinio,
   SiModelcontextprotocol,
   SiMongodb,
   SiMysql,
@@ -46,6 +49,7 @@ import {
   SiRedis,
   SiScikitlearn,
   SiSqlite,
+  SiStreamlit,
   SiStripe,
   SiStyledcomponents,
   SiSupabase,
@@ -137,6 +141,17 @@ const TECH_ICONS: Record<string, TechIconDef> = {
   mcp: { icon: SiModelcontextprotocol },
   pyspark: { icon: SiApachespark, color: "#E25A1C" },
   "spark mllib": { icon: SiApachespark, color: "#E25A1C" },
+  "apache spark": { icon: SiApachespark, color: "#E25A1C" },
+  "spark sql": { icon: SiApachespark, color: "#E25A1C" },
+  "spark streaming": { icon: SiApachespark, color: "#E25A1C" },
+  kafka: { icon: SiApachekafka },
+  "apache kafka": { icon: SiApachekafka },
+  airflow: { icon: SiApacheairflow, color: "#017CEE" },
+  "apache airflow": { icon: SiApacheairflow, color: "#017CEE" },
+  "apache hudi": { icon: fromLucide(Layers), color: "#1E88E5" },
+  minio: { icon: SiMinio, color: "#C72E49" },
+  streamlit: { icon: SiStreamlit, color: "#FF4B4B" },
+  "docker compose": { icon: SiDocker, color: "#2496ED" },
   elb: aws,
   "route 53": aws,
   recaptcha: { icon: SiGoogle, color: "#4285F4" },
