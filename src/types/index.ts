@@ -19,7 +19,8 @@ export type ProjectCategory =
   | "AWS Cloud + DevOps"
   | "AI/RAG/Automation"
   | "Full-Stack React+Node"
-  | "React Frontend";
+  | "React Frontend"
+  | "Big Data / Data Engineering";
 
 export interface Experience {
   id: string;

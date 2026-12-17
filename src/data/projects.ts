@@ -593,6 +593,57 @@ export const projects: Project[] = [
     },
     featured: false,
   },
+  {
+    id: "ecommerce-recommendation-bigdata",
+    title: "E-commerce Recommendation — Big Data Streaming Lakehouse",
+    description:
+      "End-to-end Big Data pipeline that turns real shopping events into personalised product recommendations and \"frequently bought together\" rules. Kafka streaming, Apache Hudi lakehouse on MinIO, Spark SQL + MLlib (ALS, FPGrowth), Airflow and Streamlit — all in one Docker Compose.",
+    longDescription:
+      "A streaming lakehouse for an online shop: real e-commerce events (Retailrocket + Online Retail II datasets) are streamed through Kafka, stored in a MinIO data lake following the Medallion architecture (Bronze → Silver → Gold) with Apache Hudi tables, processed with Spark, orchestrated nightly by Airflow and shown in a Streamlit dashboard. Team project of students — one layer per member.\n\n" +
+      "✦ My Role — Spark Processing & Machine Learning\n" +
+      "• Built the Spark batch job that reads Silver once and writes 6 Hudi tables to the Gold zone\n" +
+      "• Spark SQL analytics: views, carts, purchases, revenue, conversion rate, global / per-source / 7-day trending ranks\n" +
+      "• MLlib ALS (implicit feedback) — top-10 recommendations per customer, already-bought products excluded\n" +
+      "• Offline evaluation (precision, recall, NDCG, MAP @10) against a \"most popular\" baseline, stored in Gold on every run\n" +
+      "• MLlib FPGrowth — market-basket rules (support, confidence, lift) and \"frequently bought with\" lists\n" +
+      "• Unit tests on a synthetic dataset, Docker image built on top of the shared Spark/Hudi image\n\n" +
+      "✦ Results (real run)\n" +
+      "• 84,437 unique interactions in Silver after Hudi upsert / de-duplication\n" +
+      "• 27,524 products scored · 4,913 customers with recommendations · 1,295 association rules\n" +
+      "• ALS beats the popularity baseline: NDCG@10 0.084 vs 0.055 (+52%), precision@10 0.044 vs 0.033 (+32%)\n" +
+      "• Airflow DAG reco_quotidien: 8 / 8 tasks succeeded\n\n" +
+      "✦ Architecture\n" +
+      "• Ingestion: Python producers replay the datasets chronologically into Kafka (key = user_id), invalid rows to a rejects topic\n" +
+      "• Bronze: Spark Structured Streaming writes raw messages + Kafka metadata to MinIO (Parquet)\n" +
+      "• Silver: Hudi Copy-on-Write table, upsert on event_id, quarantine for invalid rows\n" +
+      "• Gold: recommendations, association rules, popularity, daily activity, model metrics (Hudi)\n" +
+      "• Orchestration: Airflow DAG — quality gate → ML input tables → Spark SQL → ALS → FPGrowth → export → evaluation → report\n" +
+      "• Serving: Streamlit dashboard (recommendations, frequent baskets, site activity, alerts)\n\n" +
+      "✦ Key Technical Decisions\n" +
+      "• Why implicit ALS with log(1 + Σ weights)? Customers rarely rate products — views, carts and purchases are implicit signals, the log dampens heavy users.\n" +
+      "• Why one ALS model per source? The two catalogues are disjoint — a single model could recommend a product from the wrong shop.\n" +
+      "• Why evaluate against a popularity baseline? A recommender is only useful if it beats \"show the best sellers\".\n" +
+      "• Why per-source FPGrowth support? Retailrocket baskets are rare; one global threshold would find no rules there.\n" +
+      "• Why Hudi? Upserts make the pipeline idempotent: a message received twice is stored once.\n\n" +
+      "Full documentation, Mermaid architecture diagrams and real screenshots available on GitHub.",
+    tags: [
+      "Apache Spark",
+      "Spark MLlib",
+      "Kafka",
+      "Apache Hudi",
+      "MinIO",
+      "Airflow",
+      "Streamlit",
+      "Docker",
+      "Python",
+    ],
+    category: "Big Data / Data Engineering",
+    image: "/images/projects/ecommerce-recommendation-bigdata.webp",
+    links: {
+      source: "https://github.com/daganoo/ecommerce-recommendation-bigdata",
+    },
+    featured: false,
+  },
 ];
 
 export const projectCategories = [
@@ -602,4 +653,5 @@ export const projectCategories = [
   "AI/RAG/Automation",
   "Full-Stack React+Node",
   "React Frontend",
+  "Big Data / Data Engineering",
 ] as const;
